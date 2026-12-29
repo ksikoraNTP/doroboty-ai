@@ -22,12 +22,11 @@ Expected build output: `dist/index.html` plus fingerprinted assets. The app uses
 
 ## Publish (Vercel)
 
-Build settings detected by Vercel: framework Vite, build command `vite build`, output directory `dist`, project root at the repository root. Node 24 is requested by `.nvmrc` and `engines`.
+Build settings used by Vercel: framework Vite, build command `npm run build` (`tsc --noEmit && vite build`), output directory `dist`, project root at the repository root. Node 24 is requested by `.nvmrc` and `engines`.
 
-Two ways to publish, in order of preference:
+Publishing uses the Git integration: the Vercel project `doroboty-ai` is connected to `ksikoraNTP/doroboty-ai` (Vercel GitHub App installed, verified 2026-12-29), so a push to `main` deploys production and pull requests get preview deployments.
 
-1. Git integration (preferred once available). The Vercel project `doroboty-ai` still needs the Vercel GitHub App installed on the repository owner account (`https://github.com/apps/vercel`); until then `vercel git connect` fails with "you need to install the GitHub integration first". After installing, connect the repository so every push to `main` deploys to production.
-2. Command line (current method). From the repository root:
+Command line is the fallback when the Git integration is unavailable or a deploy must bypass Git:
 
 ```sh
 npx vercel login
