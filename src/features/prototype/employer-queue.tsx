@@ -20,6 +20,7 @@ import {
   thresholdDistance,
   type QueueApplication,
 } from "./queue";
+import { track } from "./analytics";
 import { Empty, PageTitle } from "./shell";
 import { usePrototype } from "./store";
 
@@ -144,6 +145,12 @@ export function EmployerQueue() {
   function confirmInvite() {
     if (!inviteTarget) return;
     if (!run({ type: "queue_invite", applicationId: inviteTarget.id })) return;
+    track("candidate_invited", {
+      days_without_contact: inviteTarget.daysWithoutContact,
+      is_overdue: inviteTarget.daysWithoutContact >= riskQueue.thresholdDays,
+      search_status: inviteTarget.searchStatus,
+      match_score: inviteTarget.score,
+    });
     pendingInviteFocus.current = true;
     setAnnouncement(
       `Zapisano zaproszenie: ${inviteTarget.candidateName}. Wiersz przeniesiono do sekcji „Zaproszone w tym scenariuszu”.`,

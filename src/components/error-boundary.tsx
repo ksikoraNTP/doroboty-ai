@@ -1,4 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
+import posthog from "posthog-js";
 import { Button } from "@/components/ui/button";
 
 interface Props {
@@ -18,6 +19,10 @@ export class ErrorBoundary extends Component<Props, State> {
 
   componentDidCatch(error: Error, info: ErrorInfo) {
     console.error("Nieoczekiwany błąd interfejsu", error, info.componentStack);
+    // React does not pass boundary-caught errors to window.onerror.
+    if (posthog.__loaded) {
+      posthog.captureException(error, { componentStack: info.componentStack });
+    }
   }
 
   render() {

@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { initialState, transition, type Action, type State } from "./model";
+import { log, trackAction } from "./analytics";
 import { parseState, readState, saveState, type StoragePort } from "./storage";
 function browserStorage(): StoragePort | null {
   try {
@@ -26,13 +27,18 @@ function useStore() {
       if (replace) setBlocked(false);
     } catch (e) {
       setIssue((e as Error).message);
+      log("error", "prototype state save failed", { error_name: (e as Error).name });
     }
   }
   function run(action: Action) {
     try {
-      commit(transition(latest.current, action));
+      const before = latest.current;
+      const after = transition(before, action);
+      commit(after);
+      trackAction(before, after, action);
       return true;
     } catch (e) {
+      log("warn", "prototype action rejected", { action_type: action.type });
       setError(
         e instanceof Error && e.name !== "ZodError"
           ? e.message
@@ -48,6 +54,7 @@ function useStore() {
       return true;
     } catch (e) {
       setError((e as Error).message);
+      log("warn", "prototype state import rejected", { error_name: (e as Error).name });
       return false;
     }
   }
