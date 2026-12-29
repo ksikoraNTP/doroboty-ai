@@ -6,7 +6,8 @@ Operational procedure for publishing the DoRoboty.ai teaching prototype. The app
 
 - Assessed version: the commit recorded in the readiness report. Re-run the report after any source or configuration change.
 - Artifact: `dist/` produced by `npm ci` and `npm run build`.
-- Publication target: not chosen yet. Publication is deferred by the project owner; pick a static host before the first release.
+- Publication target: Vercel, project `doroboty-ai` on the owner's personal (Hobby) account. Production address: `https://doroboty-ai-delta-three.vercel.app`. Hosting is static; no function, database or environment variable is configured.
+- The production address is public over HTTPS. Vercel Deployment Protection is enabled at project level, but the production alias responds to anonymous requests (verified with a plain HTTP client and an unauthenticated browser session).
 
 ## Build and verify
 
@@ -19,12 +20,36 @@ npm run build
 
 Expected build output: `dist/index.html` plus fingerprinted assets. The app uses hash routing (`./#/...`), so static hosting needs no rewrites. `base` is `./`, so the build works in a subdirectory.
 
-## Publish (after the host is chosen)
+## Publish (Vercel)
 
-1. Confirm the host serves the repository over HTTPS and keeps the path stable.
-2. Upload the contents of `dist/` as the site root (or the chosen subdirectory).
-3. Do not add environment files or secrets; none are required.
-4. Record the exact address and deployment identifier in the readiness report environment entry.
+Build settings detected by Vercel: framework Vite, build command `vite build`, output directory `dist`, project root at the repository root. Node 24 is requested by `.nvmrc` and `engines`.
+
+Two ways to publish, in order of preference:
+
+1. Git integration (preferred once available). The Vercel project `doroboty-ai` still needs the Vercel GitHub App installed on the repository owner account (`https://github.com/apps/vercel`); until then `vercel git connect` fails with "you need to install the GitHub integration first". After installing, connect the repository so every push to `main` deploys to production.
+2. Command line (current method). From the repository root:
+
+```sh
+npx vercel login
+npx vercel link --yes --project doroboty-ai
+npx vercel deploy --prod
+```
+
+Publishing rules:
+
+1. Serve over HTTPS and keep the address stable.
+2. Do not add environment files or secrets. `vercel link` writes `.env.local` with a `VERCEL_OIDC_TOKEN`; the static app does not need it, so delete the file. `.vercel/` and `.env*` stay git-ignored.
+3. Record the exact address and deployment identifier in the readiness report environment entry and in the deployment record below.
+
+## Deployment record
+
+| Field              | Value                                                                                 |
+| ------------------ | ------------------------------------------------------------------------------------- |
+| Production address | `https://doroboty-ai-delta-three.vercel.app`                                          |
+| Deployment URL     | `https://doroboty-hudvw54x6-ksikorantp.vercel.app`                                    |
+| Deployment ID      | `dpl_BjRqBtdhSE5fEAZCBSpArsH5F4T8`                                                    |
+| Source             | commit `9c2beb8`, clean working tree, `dist/` unchanged by docs-only edits            |
+| Verified           | HTTPS 200, assets 200, smoke test in Edge at 1440 px and 390 px, rollback and restore |
 
 ## Smoke test immediately after publishing
 
@@ -41,15 +66,17 @@ Executed by the project owner. Stop and roll back if any step fails.
 
 The previous working version is the previous commit on `main` with its `dist/` build. There is no server data to migrate.
 
-1. In the host, redeploy the previous deployment or build the previous commit.
+1. In Vercel, use _Instant Rollback_ on the project, or `npx vercel rollback <previous-deployment-url> --yes`; restore with `npx vercel promote <newer-deployment-url> --yes`.
 2. Verify the same smoke steps on the previous version.
 3. Local prototype data is not part of the deployment; participants keep their own browser storage. Exported scenarios remain importable after a rollback.
+
+Verified on 2026-12-29: production was rolled back from `dpl_BjRqBtdhSE5fEAZCBSpArsH5F4T8` to `dpl_Dov9bND6WhUV6eq2XqavNUGp7dCZ` (alias served the older build, HTTP 200) and then promoted back to `dpl_BjRqBtdhSE5fEAZCBSpArsH5F4T8`.
 
 ## Incident response
 
 - Owner: project owner (repository maintainer).
 - Contact channel: GitHub Issues at https://github.com/ksikoraNTP/doroboty-ai/issues.
-- First steps: check whether the address responds, read the host's deployment and access logs, redeploy the previous working build, then post a short status in the issue.
+- First steps: check whether the address responds (`https://doroboty-ai-delta-three.vercel.app`), read the Vercel deployment and request logs (`npx vercel logs <deployment-url>` or the project dashboard), redeploy the previous working build, then post a short status in the issue.
 - Do not ask users for passwords, tokens or real personal data.
 
 ## Support and data recovery
