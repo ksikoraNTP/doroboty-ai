@@ -3,6 +3,10 @@ import AxeBuilder from "@axe-core/playwright";
 import { initialState } from "../../src/features/prototype/model";
 import { STORAGE_KEY } from "../../src/features/prototype/storage";
 import { readFile } from "node:fs/promises";
+
+const analyticsHosts = ["https://eu.i.posthog.com", "https://us.i.posthog.com"];
+const isAnalyticsRequest = (url: string) => analyticsHosts.some((host) => url.startsWith(host));
+
 async function choose(page: Page, name: string) {
   await page.goto("/#/auth/sign-in");
   await page.getByRole("button", { name: `Wejdź jako ${name}`, exact: true }).click();
@@ -28,7 +32,8 @@ for (const [name, filename] of [
   }) => {
     const external: string[] = [];
     page.on("request", (request) => {
-      if (!request.url().startsWith("http://127.0.0.1:3106")) external.push(request.url());
+      const url = request.url();
+      if (!url.startsWith("http://127.0.0.1:3106") && !isAnalyticsRequest(url)) external.push(url);
     });
     await choose(page, name);
     await page.goto("/#/app/profil");
@@ -88,12 +93,14 @@ test("published job → saved offer/draft → submitted application → employer
   const external: string[] = [];
   const errors: string[] = [];
   page.on("request", (r) => {
+    const url = r.url();
     if (
-      !r.url().startsWith("http://127.0.0.1:3106") &&
-      !r.url().startsWith("data:") &&
-      !r.url().startsWith("blob:")
+      !url.startsWith("http://127.0.0.1:3106") &&
+      !url.startsWith("data:") &&
+      !url.startsWith("blob:") &&
+      !isAnalyticsRequest(url)
     )
-      external.push(r.url());
+      external.push(url);
   });
   page.on("pageerror", (e) => errors.push(e.message));
   await choose(page, "Karolina Wiśniewska");
@@ -256,7 +263,7 @@ test("map, hash deep links and unknown records work without external requests", 
 }) => {
   const external: string[] = [];
   page.on("request", (r) => {
-    if (r.url().startsWith("https://")) external.push(r.url());
+    if (r.url().startsWith("https://") && !isAnalyticsRequest(r.url())) external.push(r.url());
   });
   await page.goto("/#/oferty?view=map");
   await page

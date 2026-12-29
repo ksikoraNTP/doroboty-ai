@@ -6,7 +6,7 @@ Operational procedure for publishing the DoRoboty.ai teaching prototype. The app
 
 - Assessed version: the commit recorded in the readiness report. Re-run the report after any source or configuration change.
 - Artifact: `dist/` produced by `npm ci` and `npm run build`.
-- Publication target: Vercel, project `doroboty-ai` on the owner's personal (Hobby) account. Production address: `https://doroboty-ai-delta-three.vercel.app`. Hosting is static; no function, database or environment variable is configured.
+- Publication target: Vercel, project `doroboty-ai` on the owner's personal (Hobby) account. Production address: `https://doroboty-ai-delta-three.vercel.app`. Hosting is static; no function or database. The only optional environment variables are the public PostHog analytics pair described under [Analytics](#analytics-optional).
 - The production address is public over HTTPS. Vercel Deployment Protection is enabled at project level, but the production alias responds to anonymous requests (verified with a plain HTTP client and an unauthenticated browser session).
 
 ## Build and verify
@@ -37,8 +37,27 @@ npx vercel deploy --prod
 Publishing rules:
 
 1. Serve over HTTPS and keep the address stable.
-2. Do not add environment files or secrets. `vercel link` writes `.env.local` with a `VERCEL_OIDC_TOKEN`; the static app does not need it, so delete the file. `.vercel/` and `.env*` stay git-ignored.
+2. Do not add environment files or secrets. The only allowed build-time values are the public PostHog project key and its ingestion host (see [Analytics](#analytics-optional)); never add a personal API key. `vercel link` writes `.env.local` with a `VERCEL_OIDC_TOKEN`; the static app does not need it, so delete the file. `.vercel/` and `.env*` stay git-ignored, except the committed `.env.example` placeholder.
 3. Record the exact address and deployment identifier in the readiness report environment entry and in the deployment record below.
+
+## Analytics (optional)
+
+The app can capture two anonymous PostHog events: `$pageview` for each hash route and `cta_clicked` for the home page primary call to action. The UI and local scenario are unchanged.
+
+Configuration is build-time only, through Vite environment variables:
+
+| Variable            | Value                                                                          |
+| ------------------- | ------------------------------------------------------------------------------ |
+| `VITE_POSTHOG_KEY`  | Public project key starting with `phc_`. Never a personal API key.             |
+| `VITE_POSTHOG_HOST` | Ingestion host, e.g. `https://eu.i.posthog.com` or `https://us.i.posthog.com`. |
+
+Run locally by creating `.env.local` from `.env.example` and restarting `npm run dev`. For production, add both variables in Vercel with the **Production** target only, then redeploy; preview and local builds stay silent.
+
+Privacy defaults are fixed in `src/lib/analytics.ts`: in-memory persistence (no cookies or local storage), `person_profiles: "never"`, no session recording, no surveys, no autocapture, no feature-flag requests, Do Not Track respected. Form answers, notes and CV text are never captured. The privacy page states this boundary.
+
+Disable analytics by removing both Vercel variables and redeploying, or by leaving either value empty; `resolveAnalyticsConfig` then returns `null` and no PostHog code requests are made. The Playwright journeys allow only the PostHog ingestion hosts as external requests, so an enabled build still passes while any other third party fails them.
+
+Verification: open the production address, click the primary call to action, and confirm `$pageview` and `cta_clicked` in the PostHog project activity within a minute.
 
 ## Deployment record
 
@@ -59,7 +78,7 @@ Executed by the project owner. Stop and roll back if any step fails.
 1. Open the published address and the privacy page.
 2. Choose Anna Kowalska as candidate, open an offer, save it, submit an application.
 3. Switch to Karolina Wiśniewska (BrightLabs), open the queue, invite one candidate, open the application and record a recruiting decision.
-4. Reload and confirm the scenario survived. Confirm no request goes to an external service.
+4. Reload and confirm the scenario survived. Confirm no request goes to an external service, except the PostHog ingestion host when analytics is configured.
 5. Check the layout at 390 px and keyboard navigation through the main navigation.
 6. Roll back if the page is blank, the scenario does not save, or the main journey cannot be completed.
 
