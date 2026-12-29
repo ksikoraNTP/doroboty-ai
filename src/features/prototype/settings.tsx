@@ -132,6 +132,19 @@ export function PrivacyPage() {
           Możesz usunąć zmiany przyciskiem „Resetuj scenariusz” w ustawieniach lub wyczyścić dane
           witryny w przeglądarce. Hosting może prowadzić własne logi dostępu.
         </p>
+        <p>
+          Problem lub pytanie zgłoś w repozytorium projektu:{" "}
+          <a
+            className="underline underline-offset-4"
+            href="https://github.com/ksikoraNTP/doroboty-ai/issues"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Issues na GitHubie
+          </a>
+          . Dołącz adres ekranu i kroki prowadzące do błędu. Nie przesyłaj prawdziwych danych
+          osobowych ani poufnych informacji.
+        </p>
       </div>
     </section>
   );
