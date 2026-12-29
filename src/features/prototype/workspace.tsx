@@ -16,6 +16,7 @@ import { CvAttachment } from "./cv-attachment";
 import { MatchScore } from "./match-score";
 import { RecruitingApplication } from "./recruiting-application";
 import { CandidateApplication } from "./candidate-application";
+import { track } from "./analytics";
 
 export function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -274,10 +275,12 @@ export function ApplyPage() {
     if (submittedOnce.current) return;
     setAttempted(true);
     if (answerLength < MIN_APPLICATION_ANSWER_LENGTH) {
+      track("application_submit_blocked", { job_id: job!.id, reason: "answer_too_short" });
       answerInput.current?.focus();
       return;
     }
     if (!consent) {
+      track("application_submit_blocked", { job_id: job!.id, reason: "consent_missing" });
       document.getElementById("application-consent")?.focus();
       return;
     }

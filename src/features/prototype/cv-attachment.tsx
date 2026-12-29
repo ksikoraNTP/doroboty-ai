@@ -1,6 +1,7 @@
 import { FileText } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import people from "./data/people.json" with { type: "json" };
+import { track } from "./analytics";
 
 // These scenario assets are immutable; revisions require new versioned files.
 const candidateFiles = new Map([
@@ -66,6 +67,7 @@ export function CvAttachment({
           <a
             href={href}
             download={filename}
+            onClick={() => track("cv_downloaded")}
             className={buttonVariants({ variant: "outline", size: "sm" })}
           >
             Pobierz CV (PDF)

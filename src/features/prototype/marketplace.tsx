@@ -25,6 +25,7 @@ import type { JobWithCompany } from "@/features/jobs/types";
 import { usePrototype } from "./store";
 import { currentPerson, publishedJobs } from "./model";
 import { NotFound } from "./shell";
+import { track } from "./analytics";
 import { cn } from "@/lib/utils";
 
 function LocalMap({ jobs }: { jobs: JobWithCompany[] }) {
@@ -124,6 +125,12 @@ export function JobsPage() {
     if (value) next.set(key, value);
     else next.delete(key);
     setParams(next);
+    if (value)
+      track("job_filter_applied", {
+        filter_key: key,
+        filter_value: value,
+        results_count: filterJobs(all, parseJobFilters(Object.fromEntries(next))).length,
+      });
   }
   function removeFilter(key: string) {
     const keys = Object.entries(filters)
@@ -147,6 +154,12 @@ export function JobsPage() {
       else next.delete(key);
     }
     setParams(next);
+    const applied = parseJobFilters(Object.fromEntries(next));
+    track("job_search_performed", {
+      has_query: Boolean(applied.query),
+      has_location: Boolean(applied.location),
+      results_count: filterJobs(all, applied).length,
+    });
   }
   const locations = [...new Set(all.flatMap((x) => x.locations))];
   return (
