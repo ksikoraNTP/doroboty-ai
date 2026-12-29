@@ -42,13 +42,15 @@ Publishing rules:
 
 ## Deployment record
 
-| Field              | Value                                                                                 |
-| ------------------ | ------------------------------------------------------------------------------------- |
-| Production address | `https://doroboty-ai-delta-three.vercel.app`                                          |
-| Deployment URL     | `https://doroboty-hudvw54x6-ksikorantp.vercel.app`                                    |
-| Deployment ID      | `dpl_BjRqBtdhSE5fEAZCBSpArsH5F4T8`                                                    |
-| Source             | commit `9c2beb8`, clean working tree, `dist/` unchanged by docs-only edits            |
-| Verified           | HTTPS 200, assets 200, smoke test in Edge at 1440 px and 390 px, rollback and restore |
+| Field                      | Value                                                                                                                        |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Production address         | `https://doroboty-ai-delta-three.vercel.app`                                                                                 |
+| Branch alias               | `https://doroboty-ai-git-main-ksikorantp.vercel.app`                                                                         |
+| Latest deployment          | `dpl_4jEsStq4GY8314uNcMyAMsvNGuX4` from commit `d5e09c4`, built by the Git integration                                       |
+| Earlier manual deployments | `dpl_Dov9bND6WhUV6eq2XqavNUGp7dCZ`, `dpl_BjRqBtdhSE5fEAZCBSpArsH5F4T8`, `dpl_9z3dKa7cc4XwPJcLttj7Gi5zY2K1` (CLI, before Git) |
+| Verified                   | HTTPS 200 with HSTS, assets 200, smoke test in Edge at 1440 px and 390 px, rollback and restore                              |
+
+Each push to `main` creates a new deployment, so the identifier above is a snapshot; the project dashboard is the source of truth for the current one. CLI deployments produce a slightly different Tailwind bundle than Git builds (24 extra unused utilities, no missing classes); the Git build matches a local `npm run build`.
 
 ## Smoke test immediately after publishing
 
