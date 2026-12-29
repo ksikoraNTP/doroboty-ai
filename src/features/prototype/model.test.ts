@@ -138,4 +138,14 @@ describe("coherent browser scenario", () => {
       transition(state, { type: "publish", job: { ...updated, salaryMin: 500, salaryMax: 1 } }),
     ).toThrow();
   });
+  it("records a role-queue invitation only for employers and without duplicates", () => {
+    const invitation = { type: "queue_invite" as const, applicationId: "queue-001" };
+    expect(() => transition(as(initialState(), "candidate-anna"), invitation)).toThrow();
+    const once = transition(as(initialState(), "employer-brightlabs"), invitation);
+    const twice = transition(once, invitation);
+    expect(twice.queueInviteIds).toEqual(["queue-001"]);
+    expect(stateSchema.parse(JSON.parse(JSON.stringify(twice))).queueInviteIds).toEqual([
+      "queue-001",
+    ]);
+  });
 });

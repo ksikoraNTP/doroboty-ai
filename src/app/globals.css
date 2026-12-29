@@ -3,6 +3,7 @@
 @import "shadcn/tailwind.css";
 @import "../../tokens.css";
 @import "./workspace.css";
+@import "./queue.css";
 @import "./poster-people.css";
 @import "./marketplace.css";
 @import "./records.css";

@@ -1,0 +1,373 @@
+.queue-asof {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: var(--gui-radius-full);
+  background: var(--card);
+  box-shadow: var(--gui-edge-shadow);
+  color: var(--muted-foreground);
+  font-size: var(--gui-text-xs);
+  white-space: nowrap;
+}
+
+.queue-intro {
+  max-width: 820px;
+  margin-bottom: var(--gui-space-l);
+  color: var(--muted-foreground);
+  line-height: 1.65;
+}
+
+.queue-intro strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.queue-crosslink {
+  margin-top: calc(var(--gui-space-s) * -1);
+  margin-bottom: var(--gui-space-l);
+  font-size: var(--gui-text-xs);
+}
+
+.queue-crosslink a {
+  color: var(--gui-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.queue-announcement {
+  margin-bottom: var(--gui-space-m);
+  padding: var(--gui-space-s) var(--gui-space-m);
+  border-radius: var(--gui-radius-s);
+  background: var(--gui-success-transparent);
+  color: var(--foreground);
+}
+
+.queue-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gui-space-s);
+  margin-bottom: var(--gui-space-m);
+}
+
+.queue-summary > div {
+  padding: var(--gui-space-m);
+  border-radius: var(--gui-radius-m);
+  background: var(--card);
+  box-shadow: var(--gui-edge-shadow);
+}
+
+.queue-summary span {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: var(--gui-text-xs);
+}
+
+.queue-summary strong {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-brand);
+  font-size: var(--gui-text-xl);
+  font-weight: 400;
+  line-height: var(--gui-leading-xl);
+  font-variant-numeric: tabular-nums;
+}
+
+.queue-summary [data-risk="true"] strong {
+  color: var(--gui-error);
+}
+
+.queue-summary small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.queue-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gui-space-s);
+  padding: var(--gui-space-s) var(--gui-space-m);
+  border-radius: var(--gui-radius-m);
+  background: var(--card);
+  box-shadow: var(--gui-edge-shadow);
+}
+
+.queue-filter {
+  display: flex;
+  align-items: center;
+  gap: var(--gui-space-xs);
+  font-size: var(--gui-text-s);
+}
+
+.queue-filter-note {
+  color: var(--muted-foreground);
+  font-size: var(--gui-text-xs);
+}
+
+.queue-group {
+  margin-top: var(--gui-space-xl);
+}
+
+.queue-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--gui-space-m);
+  margin-bottom: var(--gui-space-s);
+}
+
+.queue-group-head h2 {
+  font-family: var(--font-brand);
+  font-size: var(--gui-text-l);
+  font-weight: 400;
+  line-height: var(--gui-leading-l);
+}
+
+.queue-group-head h2:focus-visible {
+  outline: 2px solid var(--gui-focus);
+  outline-offset: 4px;
+}
+
+.queue-group-head p {
+  margin-top: 4px;
+  max-width: 720px;
+  color: var(--muted-foreground);
+  font-size: var(--gui-text-xs);
+  line-height: 1.5;
+}
+
+.queue-group-count {
+  flex: none;
+  color: var(--muted-foreground);
+  font-size: var(--gui-text-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.queue-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.queue-row {
+  display: grid;
+  grid-template-areas: "person status days score action";
+  grid-template-columns: minmax(0, 1.6fr) minmax(150px, 0.9fr) minmax(130px, 0.7fr) 100px 132px;
+  align-items: center;
+  gap: var(--gui-space-m);
+  padding: var(--gui-space-s) var(--gui-space-m);
+  border-radius: var(--gui-radius-m);
+  background: var(--card);
+  box-shadow: var(--gui-edge-shadow);
+}
+
+.queue-row[data-overdue="true"] {
+  box-shadow:
+    inset 3px 0 0 var(--gui-error),
+    var(--gui-edge-shadow);
+}
+
+.queue-row[data-invited="true"] {
+  background: var(--gui-surface-muted);
+}
+
+.queue-person {
+  grid-area: person;
+  min-width: 0;
+}
+
+.queue-person strong {
+  display: block;
+  font-size: var(--gui-text-s);
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.queue-person span {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted-foreground);
+  font-size: var(--gui-text-xs);
+  line-height: 1.4;
+}
+
+.queue-status {
+  grid-area: status;
+}
+
+.queue-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 3px 10px;
+  border-radius: var(--gui-radius-full);
+  background: var(--gui-success-transparent);
+  color: var(--foreground);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.queue-pill[data-status="no_declaration"] {
+  background: var(--gui-neutral-3);
+  color: var(--gui-neutral-8);
+}
+
+.queue-source {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted-foreground);
+  font-size: 10px;
+}
+
+.queue-days {
+  grid-area: days;
+  font-variant-numeric: tabular-nums;
+}
+
+.queue-days strong {
+  display: block;
+  font-size: var(--gui-text-s);
+  font-weight: 600;
+}
+
+.queue-days span {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted-foreground);
+  font-size: var(--gui-text-xs);
+}
+
+.queue-row[data-overdue="true"] .queue-days span {
+  color: var(--gui-error);
+}
+
+.queue-score {
+  grid-area: score;
+}
+
+.queue-row > [data-slot="button"] {
+  grid-area: action;
+  justify-self: end;
+}
+
+.queue-invited-mark {
+  grid-area: action;
+  justify-self: end;
+  color: var(--gui-success);
+  font-size: var(--gui-text-xs);
+  font-weight: 600;
+}
+
+.queue-dialog {
+  max-width: min(560px, calc(100% - 2rem));
+}
+
+.queue-dialog-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px var(--gui-space-m);
+  margin: 0;
+}
+
+.queue-dialog-facts dt {
+  color: var(--muted-foreground);
+  font-size: var(--gui-text-xs);
+}
+
+.queue-dialog-facts dd {
+  margin: 0;
+  font-size: var(--gui-text-s);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.queue-message {
+  padding: var(--gui-space-s);
+  border-radius: var(--gui-radius-s);
+  background: var(--background);
+}
+
+.queue-message > span {
+  color: var(--muted-foreground);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.queue-message p {
+  margin-top: 6px;
+  font-size: var(--gui-text-s);
+  line-height: 1.55;
+}
+
+.queue-dialog-note {
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+@media (max-width: 1100px) {
+  .queue-row {
+    grid-template-areas:
+      "person action"
+      "status status"
+      "days score";
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: var(--gui-space-s) var(--gui-space-m);
+  }
+
+  .queue-score {
+    justify-self: start;
+  }
+
+  .queue-row > [data-slot="button"],
+  .queue-invited-mark {
+    align-self: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .queue-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .queue-toolbar {
+    align-items: flex-start;
+  }
+
+  .queue-row {
+    grid-template-areas:
+      "person"
+      "status"
+      "days"
+      "score"
+      "action";
+    grid-template-columns: 1fr;
+  }
+
+  .queue-row > [data-slot="button"] {
+    justify-self: stretch;
+  }
+
+  .queue-invited-mark {
+    justify-self: start;
+  }
+
+  .queue-group-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+}

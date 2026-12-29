@@ -140,6 +140,7 @@ export const stateSchema = z
     applications: z.array(applicationSchema).max(2000),
     saved: z.array(z.object({ candidateId: id, jobId: id })).max(5000),
     drafts: z.array(draftSchema).max(1000),
+    queueInviteIds: z.array(id).max(1000).default([]),
   })
   .superRefine((s, ctx) => {
     const problem = (message: string) => ctx.addIssue({ code: "custom", message });
@@ -212,6 +213,7 @@ export type Action =
     }
   | { type: "stage"; applicationId: string; stage: Stage; note: string }
   | { type: "withdraw"; applicationId: string }
+  | { type: "queue_invite"; applicationId: string }
   | { type: "publish"; job: z.infer<typeof jobSchema> }
   | { type: "company"; name: string; description: string };
 
@@ -224,6 +226,7 @@ export function initialState(): State {
     applications: [],
     saved: [],
     drafts: [],
+    queueInviteIds: [],
   });
   const bob = state.people.find((x) => x.id === "candidate-marek")!;
   const job = state.jobs[0];
@@ -335,6 +338,10 @@ export function transition(
     }
     application.stage = stage;
     application.events.push({ stage, at: now, note: action.type === "stage" ? action.note : "" });
+  } else if (action.type === "queue_invite") {
+    employer();
+    const applicationId = id.parse(action.applicationId);
+    if (!s.queueInviteIds.includes(applicationId)) s.queueInviteIds.push(applicationId);
   } else if (action.type === "publish") {
     const p = employer();
     const job = jobSchema.parse(action.job);

@@ -68,4 +68,9 @@ describe("browser persistence and recovery", () => {
       expect(parseState(JSON.stringify({ ...state, theme }))).toEqual(state);
     }
   });
+  it("defaults queue invitations for saves created before the queue existed", () => {
+    const legacy = JSON.parse(JSON.stringify(initialState())) as Record<string, unknown>;
+    delete legacy.queueInviteIds;
+    expect(parseState(JSON.stringify(legacy)).queueInviteIds).toEqual([]);
+  });
 });

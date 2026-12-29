@@ -15,6 +15,7 @@ import {
   ApplicationDetail,
 } from "./workspace";
 import { EmployerJobs, EmployerJobEditor, CompanyEditor } from "./employer";
+import { EmployerQueue } from "./employer-queue";
 import { SettingsPage, PrivacyPage } from "./settings";
 import { CasePage } from "./case";
 function AppRoutes() {
@@ -90,6 +91,14 @@ function AppRoutes() {
           element={
             <RequireRole role="candidate">
               <ApplicationDetail />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="app/kolejka"
+          element={
+            <RequireRole role="employer">
+              <EmployerQueue />
             </RequireRole>
           }
         />

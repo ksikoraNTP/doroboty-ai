@@ -1,0 +1,411 @@
+{
+  "asOf": "2026-12-14",
+  "thresholdDays": 14,
+  "job": {
+    "title": "AI Product Manager",
+    "companyName": "BrightLabs",
+    "location": "Warszawa"
+  },
+  "applications": [
+    {
+      "id": "queue-001",
+      "candidateName": "Anna Kowalska",
+      "headline": "Product Manager · AI i automatyzacja",
+      "score": 84,
+      "searchStatus": "searching",
+      "daysWithoutContact": 27
+    },
+    {
+      "id": "queue-002",
+      "candidateName": "Marek Nowak",
+      "headline": "Product Owner · produkty B2B",
+      "score": 72,
+      "searchStatus": "searching",
+      "daysWithoutContact": 24
+    },
+    {
+      "id": "queue-003",
+      "candidateName": "Katarzyna Lewandowska",
+      "headline": "Senior Product Manager · platformy SaaS",
+      "score": 88,
+      "searchStatus": "searching",
+      "daysWithoutContact": 22
+    },
+    {
+      "id": "queue-004",
+      "candidateName": "Piotr Zieliński",
+      "headline": "Product Manager · dane i analityka",
+      "score": 79,
+      "searchStatus": "searching",
+      "daysWithoutContact": 20
+    },
+    {
+      "id": "queue-005",
+      "candidateName": "Magdalena Wójcik",
+      "headline": "Product Lead · healthtech",
+      "score": 91,
+      "searchStatus": "searching",
+      "daysWithoutContact": 19
+    },
+    {
+      "id": "queue-006",
+      "candidateName": "Tomasz Kaczmarek",
+      "headline": "AI Product Manager · fintech",
+      "score": 76,
+      "searchStatus": "searching",
+      "daysWithoutContact": 18
+    },
+    {
+      "id": "queue-007",
+      "candidateName": "Agnieszka Kamińska",
+      "headline": "Product Manager · marketplace",
+      "score": 81,
+      "searchStatus": "searching",
+      "daysWithoutContact": 17
+    },
+    {
+      "id": "queue-008",
+      "candidateName": "Michał Szymański",
+      "headline": "Product Owner · logistyka",
+      "score": 68,
+      "searchStatus": "searching",
+      "daysWithoutContact": 16
+    },
+    {
+      "id": "queue-009",
+      "candidateName": "Ewa Dąbrowska",
+      "headline": "Senior PM · automatyzacja procesów",
+      "score": 86,
+      "searchStatus": "searching",
+      "daysWithoutContact": 15
+    },
+    {
+      "id": "queue-010",
+      "candidateName": "Paweł Woźniak",
+      "headline": "Product Manager · B2B SaaS",
+      "score": 74,
+      "searchStatus": "searching",
+      "daysWithoutContact": 13
+    },
+    {
+      "id": "queue-011",
+      "candidateName": "Marta Kozłowska",
+      "headline": "AI Product Manager · retail",
+      "score": 82,
+      "searchStatus": "searching",
+      "daysWithoutContact": 13
+    },
+    {
+      "id": "queue-012",
+      "candidateName": "Łukasz Jankowski",
+      "headline": "Product Owner · HR tech",
+      "score": 71,
+      "searchStatus": "searching",
+      "daysWithoutContact": 12
+    },
+    {
+      "id": "queue-013",
+      "candidateName": "Joanna Mazur",
+      "headline": "Senior Product Manager · edukacja",
+      "score": 87,
+      "searchStatus": "searching",
+      "daysWithoutContact": 12
+    },
+    {
+      "id": "queue-014",
+      "candidateName": "Krzysztof Kwiatkowski",
+      "headline": "Product Manager · cyberbezpieczeństwo",
+      "score": 69,
+      "searchStatus": "searching",
+      "daysWithoutContact": 11
+    },
+    {
+      "id": "queue-015",
+      "candidateName": "Aleksandra Krawczyk",
+      "headline": "AI Product Lead · medtech",
+      "score": 90,
+      "searchStatus": "searching",
+      "daysWithoutContact": 11
+    },
+    {
+      "id": "queue-016",
+      "candidateName": "Natalia Piotrowska",
+      "headline": "Product Manager · e-commerce",
+      "score": 78,
+      "searchStatus": "searching",
+      "daysWithoutContact": 10
+    },
+    {
+      "id": "queue-017",
+      "candidateName": "Rafał Grabowski",
+      "headline": "Product Owner · fintech",
+      "score": 66,
+      "searchStatus": "searching",
+      "daysWithoutContact": 10
+    },
+    {
+      "id": "queue-018",
+      "candidateName": "Monika Pawłowska",
+      "headline": "Senior PM · developer tools",
+      "score": 85,
+      "searchStatus": "searching",
+      "daysWithoutContact": 10
+    },
+    {
+      "id": "queue-019",
+      "candidateName": "Bartosz Michalski",
+      "headline": "Product Manager · logistyka",
+      "score": 73,
+      "searchStatus": "searching",
+      "daysWithoutContact": 9
+    },
+    {
+      "id": "queue-020",
+      "candidateName": "Karolina Nowicka",
+      "headline": "AI Product Manager · HR",
+      "score": 80,
+      "searchStatus": "searching",
+      "daysWithoutContact": 9
+    },
+    {
+      "id": "queue-021",
+      "candidateName": "Dawid Adamczyk",
+      "headline": "Product Owner · SaaS",
+      "score": 64,
+      "searchStatus": "searching",
+      "daysWithoutContact": 8
+    },
+    {
+      "id": "queue-022",
+      "candidateName": "Sylwia Dudek",
+      "headline": "Product Manager · healthtech",
+      "score": 83,
+      "searchStatus": "searching",
+      "daysWithoutContact": 8
+    },
+    {
+      "id": "queue-023",
+      "candidateName": "Adrian Zając",
+      "headline": "Product Manager · gaming",
+      "score": 61,
+      "searchStatus": "searching",
+      "daysWithoutContact": 7
+    },
+    {
+      "id": "queue-024",
+      "candidateName": "Beata Wieczorek",
+      "headline": "Senior Product Manager · B2B",
+      "score": 89,
+      "searchStatus": "searching",
+      "daysWithoutContact": 7
+    },
+    {
+      "id": "queue-025",
+      "candidateName": "Filip Jabłoński",
+      "headline": "Product Owner · marketplace",
+      "score": 70,
+      "searchStatus": "searching",
+      "daysWithoutContact": 7
+    },
+    {
+      "id": "queue-026",
+      "candidateName": "Justyna Król",
+      "headline": "AI Product Manager · edukacja",
+      "score": 77,
+      "searchStatus": "searching",
+      "daysWithoutContact": 6
+    },
+    {
+      "id": "queue-027",
+      "candidateName": "Marcin Majewski",
+      "headline": "Product Manager · fintech",
+      "score": 75,
+      "searchStatus": "searching",
+      "daysWithoutContact": 6
+    },
+    {
+      "id": "queue-028",
+      "candidateName": "Renata Olszewska",
+      "headline": "Product Lead · operacje",
+      "score": 88,
+      "searchStatus": "searching",
+      "daysWithoutContact": 6
+    },
+    {
+      "id": "queue-029",
+      "candidateName": "Sebastian Stępień",
+      "headline": "Product Manager · SaaS",
+      "score": 67,
+      "searchStatus": "searching",
+      "daysWithoutContact": 5
+    },
+    {
+      "id": "queue-030",
+      "candidateName": "Weronika Malinowska",
+      "headline": "Product Owner · e-commerce",
+      "score": 72,
+      "searchStatus": "searching",
+      "daysWithoutContact": 5
+    },
+    {
+      "id": "queue-031",
+      "candidateName": "Grzegorz Pawlak",
+      "headline": "Product Manager · data",
+      "score": 80,
+      "searchStatus": "searching",
+      "daysWithoutContact": 5
+    },
+    {
+      "id": "queue-032",
+      "candidateName": "Iwona Górka",
+      "headline": "Senior PM · marketplace",
+      "score": 84,
+      "searchStatus": "searching",
+      "daysWithoutContact": 4
+    },
+    {
+      "id": "queue-033",
+      "candidateName": "Jakub Sikora",
+      "headline": "AI Product Manager · logistyka",
+      "score": 79,
+      "searchStatus": "searching",
+      "daysWithoutContact": 4
+    },
+    {
+      "id": "queue-034",
+      "candidateName": "Lidia Baran",
+      "headline": "Product Manager · medtech",
+      "score": 87,
+      "searchStatus": "searching",
+      "daysWithoutContact": 4
+    },
+    {
+      "id": "queue-035",
+      "candidateName": "Mateusz Lis",
+      "headline": "Product Owner · SaaS",
+      "score": 65,
+      "searchStatus": "searching",
+      "daysWithoutContact": 3
+    },
+    {
+      "id": "queue-036",
+      "candidateName": "Nina Czarnecka",
+      "headline": "Product Manager · retail",
+      "score": 81,
+      "searchStatus": "searching",
+      "daysWithoutContact": 3
+    },
+    {
+      "id": "queue-037",
+      "candidateName": "Oskar Borkowski",
+      "headline": "Product Manager · fintech",
+      "score": 70,
+      "searchStatus": "searching",
+      "daysWithoutContact": 3
+    },
+    {
+      "id": "queue-038",
+      "candidateName": "Patrycja Sowa",
+      "headline": "Senior Product Manager · HR tech",
+      "score": 86,
+      "searchStatus": "searching",
+      "daysWithoutContact": 2
+    },
+    {
+      "id": "queue-039",
+      "candidateName": "Radosław Duda",
+      "headline": "Product Owner · B2B",
+      "score": 63,
+      "searchStatus": "searching",
+      "daysWithoutContact": 2
+    },
+    {
+      "id": "queue-040",
+      "candidateName": "Sandra Rutkowska",
+      "headline": "AI Product Manager · operacje",
+      "score": 78,
+      "searchStatus": "searching",
+      "daysWithoutContact": 2
+    },
+    {
+      "id": "queue-041",
+      "candidateName": "Szymon Maciejewski",
+      "headline": "Product Manager · SaaS",
+      "score": 74,
+      "searchStatus": "searching",
+      "daysWithoutContact": 1
+    },
+    {
+      "id": "queue-042",
+      "candidateName": "Urszula Zalewska",
+      "headline": "Product Manager · edukacja",
+      "score": 82,
+      "searchStatus": "searching",
+      "daysWithoutContact": 1
+    },
+    {
+      "id": "queue-043",
+      "candidateName": "Wiktor Sobczak",
+      "headline": "Product Owner · marketplace",
+      "score": 69,
+      "searchStatus": "searching",
+      "daysWithoutContact": 1
+    },
+    {
+      "id": "queue-044",
+      "candidateName": "Zofia Kalinowska",
+      "headline": "Senior PM · healthtech",
+      "score": 85,
+      "searchStatus": "searching",
+      "daysWithoutContact": 0
+    },
+    {
+      "id": "queue-045",
+      "candidateName": "Adam Wróblewski",
+      "headline": "Product Manager · fintech",
+      "score": 71,
+      "searchStatus": "searching",
+      "daysWithoutContact": 0
+    },
+    {
+      "id": "queue-046",
+      "candidateName": "Barbara Cieślak",
+      "headline": "Product Manager · B2B",
+      "score": 68,
+      "searchStatus": "no_declaration",
+      "daysWithoutContact": 13
+    },
+    {
+      "id": "queue-047",
+      "candidateName": "Cezary Kujawa",
+      "headline": "Product Owner · SaaS",
+      "score": 62,
+      "searchStatus": "no_declaration",
+      "daysWithoutContact": 9
+    },
+    {
+      "id": "queue-048",
+      "candidateName": "Dorota Lipińska",
+      "headline": "AI Product Manager · retail",
+      "score": 77,
+      "searchStatus": "no_declaration",
+      "daysWithoutContact": 6
+    },
+    {
+      "id": "queue-049",
+      "candidateName": "Emil Nawrocki",
+      "headline": "Product Manager · data",
+      "score": 73,
+      "searchStatus": "no_declaration",
+      "daysWithoutContact": 4
+    },
+    {
+      "id": "queue-050",
+      "candidateName": "Gabriela Tomczyk",
+      "headline": "Product Manager · medtech",
+      "score": 80,
+      "searchStatus": "no_declaration",
+      "daysWithoutContact": 1
+    }
+  ]
+}
