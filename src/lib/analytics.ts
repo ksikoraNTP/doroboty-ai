@@ -1,4 +1,5 @@
 import posthog from "posthog-js";
+import { AUTOCAPTURE_OPTIONS, SESSION_RECORDING_OPTIONS } from "./analytics-privacy";
 import { resolveAnalyticsConfig } from "./analytics-config";
 
 let enabled = false;
@@ -15,13 +16,16 @@ export function initAnalytics(): boolean {
     api_host: config.host,
     capture_pageview: false,
     capture_pageleave: false,
-    autocapture: false,
+    autocapture: AUTOCAPTURE_OPTIONS,
     person_profiles: "never",
     persistence: "memory",
-    disable_session_recording: true,
+    disable_session_recording: false,
+    session_recording: SESSION_RECORDING_OPTIONS,
+    capture_performance: false,
+    disable_conversations: true,
     disable_surveys: true,
-    disable_external_dependency_loading: true,
-    advanced_disable_flags: true,
+    disable_external_dependency_loading: false,
+    advanced_disable_flags: false,
     disableDeviceModel: true,
     respect_dnt: true,
   });

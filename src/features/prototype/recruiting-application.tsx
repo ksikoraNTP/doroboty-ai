@@ -68,6 +68,7 @@ export function RecruitingApplication({ application }: { application: Applicatio
             </p>
             <Textarea
               id="recruiting-note"
+              className="ph-mask"
               aria-label="Notatka rekrutacyjna (widoczna pracodawcy)"
               aria-describedby="recruiting-note-hint"
               maxLength={12000}

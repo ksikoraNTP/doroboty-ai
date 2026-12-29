@@ -53,11 +53,19 @@ Configuration is build-time only, through Vite environment variables:
 
 Run locally by creating `.env.local` from `.env.example` and restarting `npm run dev`. For production, add both variables in Vercel with the **Production** target only, then redeploy; preview and local builds stay silent.
 
-Privacy defaults are fixed in `src/lib/analytics.ts`: in-memory persistence (no cookies or local storage), `person_profiles: "never"`, no session recording, no surveys, no autocapture, no feature-flag requests, Do Not Track respected. Form answers, notes and CV text are never captured. The privacy page states this boundary.
+Privacy defaults are fixed in `src/lib/analytics.ts`: in-memory persistence (no cookies or local storage), `person_profiles: "never"`, masked session replay, no surveys, no experiments, Do Not Track respected. The flags request is enabled only because session replay waits for remote configuration before loading the recorder; no feature flag is used. Form answers, notes and CV text are never readable in a replay. The privacy page states this boundary.
+
+Click autocapture is enabled but deliberately narrow, configured in `src/lib/analytics-privacy.ts`: only `click` events on `a` and `button` elements. Typed values, selects, form submissions, `aria-label` and `title` attributes are never read, and a click inside `.ph-no-capture`, `.ph-no-autocapture`, `[data-private]` or their `data-ph-*` equivalents is dropped entirely. The CV block and candidate-name links carry `ph-no-capture`; application answers, summaries, recruiting notes and the profile preview carry `ph-mask`, which hides their text from session replay. Mark any new private region with the same classes before shipping it.
+
+Session replay is enabled with masking configured in `src/lib/analytics-privacy.ts`: every input value is masked, text inside `ph-mask` is masked, `aria-label` and `title` attributes are replaced with `***`, and any `ph-no-capture` region is blocked and replaced with a placeholder. The recorder is a separate `lazy-recorder.js` script, so `disable_external_dependency_loading` must stay `false` and the PostHog assets host (`https://us-assets.i.posthog.com`) must be reachable; recordings post to the ingestion host like other events. Web vitals capture, conversations and experiments stay disabled so replay is the only extra payload.
 
 Disable analytics by removing both Vercel variables and redeploying, or by leaving either value empty; `resolveAnalyticsConfig` then returns `null` and no PostHog code requests are made. The Playwright journeys allow only the PostHog ingestion hosts as external requests, so an enabled build still passes while any other third party fails them.
 
 Verification: open the production address, click the primary call to action, and confirm `$pageview` and `cta_clicked` in the PostHog project activity within a minute.
+
+Current production setting (verified 2026-12-29): project _Default project_ (`854069`) on the US region, `VITE_POSTHOG_HOST=https://us.i.posthog.com`, public key held only in Vercel Production; deployment `dpl_AAotBwaZfNRzqKZ8YgYrVVEeGDgf` (redeploy of `bd2d4ae`) serves it. Ingested from `https://doroboty-ai-delta-three.vercel.app/`: `$pageview` at 11:54:34 UTC, `cta_clicked` (`home_primary` → `/oferty`) at 11:54:41 UTC and `$pageview` for route `/oferty`; Microsoft Edge on Windows, desktop.
+
+PostHog drops events whose user agent looks like a bot or whose page reports `navigator.webdriver`, so a headless smoke run cannot confirm ingestion. Verify in a normal browser window, or query the project events directly.
 
 ## Deployment record
 

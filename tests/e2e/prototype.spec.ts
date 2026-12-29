@@ -4,7 +4,12 @@ import { initialState } from "../../src/features/prototype/model";
 import { STORAGE_KEY } from "../../src/features/prototype/storage";
 import { readFile } from "node:fs/promises";
 
-const analyticsHosts = ["https://eu.i.posthog.com", "https://us.i.posthog.com"];
+const analyticsHosts = [
+  "https://eu.i.posthog.com",
+  "https://us.i.posthog.com",
+  "https://eu-assets.i.posthog.com",
+  "https://us-assets.i.posthog.com",
+];
 const isAnalyticsRequest = (url: string) => analyticsHosts.some((host) => url.startsWith(host));
 
 async function choose(page: Page, name: string) {

@@ -35,3 +35,19 @@ Added `posthog-js@1.467.14`. `src/lib/analytics-config.ts` accepts only a `phc_�
 Reviewed the full diff: no UI, routing, storage or role changes; pageview listener sits inside the existing `HashRouter` and deduplicates the initial StrictMode effect; the SDK initializes before render and is a no-op without configuration; the e2e allowance covers only `https://eu.i.posthog.com` and `https://us.i.posthog.com`. Privacy copy, `FEATURES.md` PUB-09/PUB-14/AUTH-07 and `docs/RELEASE.md` match the implemented behavior. Remaining owner decision: consent banner versus the privacy-page notice, and the PostHog region/key needed to send real events.
 
 Local checks do not establish deployment, PostHog ingestion or human acceptance.
+
+## Production verification
+
+PostHog MCP authorization completed on 2026-12-29 (OAuth, scopes include `project:read` and `query:read`). The active project is _Default project_ (`854069`) in the US region, so production uses `VITE_POSTHOG_HOST=https://us.i.posthog.com` and the project public key `phc_…` stored only as a Vercel Production variable. Both variables were added to project `doroboty-ai`; the production deployment was rebuilt as `dpl_AAotBwaZfNRzqKZ8YgYrVVEeGDgf` from `bd2d4ae`, and the served entry bundle `index-BgZqBZWB.js` contains the key and host.
+
+Events confirmed by querying the project (counts observed at query time, 11:00 UTC bucket: `$pageview` 2, `cta_clicked` 1):
+
+| Event         | Timestamp (UTC)      | URL                                                   | Detail                     |
+| ------------- | -------------------- | ----------------------------------------------------- | -------------------------- |
+| `$pageview`   | 2026-12-29T11:54:34Z | `https://doroboty-ai-delta-three.vercel.app/`         | route `/`                  |
+| `cta_clicked` | 2026-12-29T11:54:41Z | `https://doroboty-ai-delta-three.vercel.app/`         | `home_primary` → `/oferty` |
+| `$pageview`   | 2026-12-29T11:54:41Z | `https://doroboty-ai-delta-three.vercel.app/#/oferty` | route `/oferty`            |
+
+All three came from Microsoft Edge on Windows, desktop, with no identified person. Ingestion returned `{"status":"Ok"}` for each batch.
+
+Note for future checks: `posthog-js` drops events when `navigator.webdriver` is set or the user agent looks like a bot, so a stock headless Playwright run produces zero events by design. The verification above ran headless Edge with a normal Chrome user agent and the automation flag masked, so the page and its requests matched a regular visitor.

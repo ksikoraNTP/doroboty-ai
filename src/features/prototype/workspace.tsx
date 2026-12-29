@@ -44,10 +44,11 @@ export function PersonPicker() {
       </p>
       <div className="grid gap-5 sm:grid-cols-2">
         {people.map((person) => (
-          <article key={person.id} className="prototype-panel">
+          <article key={person.id} className="prototype-panel ph-mask">
             <h2 className="text-xl">{person.name}</h2>
             <p className="my-4 text-muted-foreground">{person.headline}</p>
             <Button
+              className="ph-no-capture"
               variant="outline"
               onClick={() => {
                 run({ type: "select_person", id: person.id });
@@ -174,7 +175,7 @@ export function ProfilePage({ preview = false }: { preview?: boolean }) {
         {preview ? person.name : "Twój profil"}
       </PageTitle>
       {preview ? (
-        <div className="prototype-panel space-y-4">
+        <div className="prototype-panel space-y-4 ph-mask">
           <h2>{person.headline}</h2>
           <p>{person.location}</p>
           <p>{person.bio}</p>
@@ -440,7 +441,7 @@ export function ApplicationsPage({ employer = false }: { employer?: boolean }) {
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <Link
-                    className="text-xl font-semibold text-[var(--gui-link)]"
+                    className={`text-xl font-semibold text-[var(--gui-link)]${employer ? " ph-no-capture" : ""}`}
                     to={`${employer ? "/app/kandydaci" : "/app/aplikacje"}/${a.id}`}
                   >
                     {employer ? a.candidateName : a.jobTitle}
@@ -454,7 +455,7 @@ export function ApplicationsPage({ employer = false }: { employer?: boolean }) {
                 </div>
                 <MatchScore score={a.score} />
               </div>
-              {employer && <p className="mt-4 text-muted-foreground">{a.summary}</p>}
+              {employer && <p className="mt-4 text-muted-foreground ph-mask">{a.summary}</p>}
             </article>
           ))
         ) : (

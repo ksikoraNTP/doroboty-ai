@@ -125,10 +125,12 @@ export function PrivacyPage() {
         </p>
         <p>
           Profile, aplikacje i ustawienia pozostają w pamięci tej przeglądarki. Aplikacja nie wysyła
-          ich do bazy ani dostawcy AI. Gdy analityka jest włączona, do PostHoga trafia wyłącznie
-          anonimowe wejście na stronę i kliknięcie głównego przycisku — bez cookies, profili i
-          nagrań; odpowiedzi z formularzy ani notatki nie są wysyłane. Plik eksportu zawiera cały
-          lokalny scenariusz, w tym notatki.
+          ich do bazy ani dostawcy AI. Gdy analityka jest włączona, do PostHoga trafiają anonimowe
+          wejścia na stronę, kliknięcia w linki i przyciski (nazwa elementu, adres strony, typ
+          urządzenia) oraz skrócony zapis przebiegu sesji: układ strony, ruchy i kliknięcia. W
+          nagraniu pola formularzy są zamaskowane, a notatki, odpowiedzi aplikacyjne, CV i podgląd
+          profilu są ukryte lub zamaskowane. Nie zbieramy cookies ani profili osób. Plik eksportu
+          zawiera cały lokalny scenariusz, w tym notatki.
         </p>
         <p>
           Możesz usunąć zmiany przyciskiem „Resetuj scenariusz” w ustawieniach lub wyczyścić dane
